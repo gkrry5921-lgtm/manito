@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>미니 마니또</title>
+<meta property="og:title" content="🎁 미니 마니또가 도착했어요!">
+<meta property="og:description" content="은박을 긁어서 나의 마니또를 확인해 보세요">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1f4d3a;--card:#fffaf0;--ink:#1d2a24;--soft:#5c6b63;--red:#d9443a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+[hidden]{display:none!important}
+.card{width:min(440px,100%);background:var(--card);border-radius:22px;padding:28px 22px 24px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.ty{color:var(--red);font-weight:700;margin:0 0 4px;font-size:15px}
+.t{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(40px,11vw,52px);color:#1f4d3a;margin:0;line-height:1.1}
+.who{margin:18px 0 12px;font-size:18px;line-height:1.5}
+.who b{font-size:22px}
+.scr{position:relative;height:120px;border-radius:16px;background:#fff3e8;border:3px dashed var(--red);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.nm{font-family:"Black Han Sans",sans-serif;font-size:clamp(30px,8.5vw,40px);color:var(--red);padding:0 10px}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s}
+.help{color:var(--soft);font-size:15px;margin:12px 0 0;min-height:1.5em}
+.peek{background:none;border:0;color:var(--soft);text-decoration:underline;font:inherit;font-size:13px;min-height:36px;padding:0 8px;cursor:pointer}
+.info{list-style:none;padding:0;margin:16px 0 0;text-align:left;display:grid;gap:8px;font-size:15px}
+.info li{background:#f3ead6;border-radius:10px;padding:10px 12px}
+.logo{display:block;margin:20px auto 0;width:120px;height:auto}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="card">
+  <p class="ty">2026 예배팀 송년회</p>
+  <h1 class="t">미니 마니또</h1>
+  <p class="who" id="who"><b id="g"></b>의<br>마니또는…</p>
+  <div class="scr" id="box"><span class="nm" id="n"></span><canvas id="c" aria-label="은박을 긁으면 이름이 나와요"></canvas></div>
+  <p class="help" id="h">손가락으로 은박을 긁어보세요 ✨</p>
+  <button class="peek" id="peek">긁기 어려우면 눌러서 열기</button>
+  <ul class="info" id="info" hidden>
+    <li>💰 선물 금액: 1만 원 ~ 1만 5천 원</li>
+    <li>📅 송년회 당일, 준비한 선물은 직접 가져오셔야 해요</li>
+    <li>🤫 송년회 전까지는 비밀유지!</li>
+  </ul>
+  <img class="logo" alt="NCMN" width="120" height="43" src="data:image/png;base64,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">
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY=[110,99,109,110,50,48,50,54];
+const dec=h=>new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array(h.match(/../g).map((x,i)=>parseInt(x,16)^KEY[i%8]^((i*29)&255))));
+const nim=n=>n+' 간사님';
+const m=/^#s-([0-9a-f]+)$/.exec(location.hash);
+let g,r;
+if(m){try{[g,r]=dec(m[1]).split('|')}catch(e){}}
+if(!g||!r){
+  $('who').textContent=m?'링크 주소가 끝까지 복사되지 않은 것 같아요. 받은 링크 전체를 다시 눌러주세요.':'🎁 개인 링크로 열어야 마니또를 확인할 수 있어요. 카톡으로 받은 링크를 눌러주세요!';
+  $('box').hidden=true;$('h').hidden=true;$('peek').hidden=true;
+}else{
+  $('g').textContent=nim(g);$('n').textContent=nim(r);
+  const cv=$('c'),ctx=cv.getContext('2d');
+  let done=false,drawing=false,last=null,moves=0,started=false;
+  const paint=()=>{
+    const b=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;
+    cv.width=Math.round(b.width*d);cv.height=Math.round(b.height*d);ctx.setTransform(d,0,0,d,0,0);
+    const gr=ctx.createLinearGradient(0,0,b.width,b.height);
+    gr.addColorStop(0,'#bfc3c9');gr.addColorStop(.45,'#eceef1');gr.addColorStop(.55,'#f7f8f9');gr.addColorStop(1,'#aeb3ba');
+    ctx.globalCompositeOperation='source-over';ctx.fillStyle=gr;ctx.fillRect(0,0,b.width,b.height);
+    ctx.fillStyle='rgba(255,255,255,.7)';
+    for(let i=0;i<40;i++){ctx.beginPath();ctx.arc(Math.random()*b.width,Math.random()*b.height,Math.random()*1.6+.4,0,7);ctx.fill()}
+    ctx.fillStyle='#7d838b';ctx.font='700 18px "Noto Sans KR",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('여기를 긁어보세요',b.width/2,b.height/2);
+  };
+  paint();
+  new ResizeObserver(()=>{if(!started&&!done)paint()}).observe(cv);
+  const pos=e=>{const b=cv.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
+  const reveal=()=>{
+    if(done)return;done=true;cv.style.opacity='0';setTimeout(()=>cv.remove(),650);
+    $('h').textContent='🎉 송년회 날까지 비밀로 해주세요!';$('peek').hidden=true;$('info').hidden=false;
+  };
+  const check=()=>{
+    if(done)return;
+    const dd=ctx.getImageData(0,0,cv.width,cv.height).data;let c=0,t=0;
+    for(let i=3;i<dd.length;i+=64){t++;if(dd[i]===0)c++}
+    if(t&&c/t>.5)reveal();
+  };
+  const scratch=p=>{
+    started=true;ctx.globalCompositeOperation='destination-out';ctx.lineWidth=46;ctx.lineCap='round';ctx.lineJoin='round';
+    const a=last||{x:p.x+.1,y:p.y};ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;
+    if(++moves%10===0)check();
+  };
+  cv.addEventListener('pointerdown',e=>{drawing=true;last=null;try{cv.setPointerCapture(e.pointerId)}catch(_){};scratch(pos(e))});
+  cv.addEventListener('pointermove',e=>{if(drawing)scratch(pos(e))});
+  ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{drawing=false;last=null;check()}));
+  $('peek').addEventListener('click',reveal);
+}
+}
+</script>
+</body>
+</html>
